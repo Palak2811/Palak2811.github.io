@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palak Mathur — Software Developer</title>
+<meta name="description" content="Palak Mathur — Computer Science undergraduate and software developer building full-stack systems, REST APIs and ML pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#hero">Palak<span>Mathur</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">≡</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+    <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <canvas id="particles"></canvas>
+
+  <div class="hero-copy">
+    <h1>Hi, I'm <span class="name" id="typed"></span><span class="cursor">|</span></h1>
+    <p class="hero-role">Software Developer &amp; Computer Science Undergraduate</p>
+    <p class="hero-org">Jaypee Institute of Information Technology, Noida</p>
+
+    <p class="hero-bio">
+      Software developer and CS undergrad in Noida. I build full-stack systems — REST APIs,
+      database schemas and the frontends on top of them — and train ML models when a problem
+      is better solved by one. Currently shipping healthcare tech at Vyom Health.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#projects">View Projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="hero-socials">
+      <a href="mailto:palakmathur2811@gmail.com" aria-label="Email" title="palakmathur2811@gmail.com">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+      <a href="tel:+919999042381" aria-label="Phone" title="+91 99990 42381">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      </a>
+      <a href="https://github.com/Palak2811" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7C6.7 19.9 6.1 18 6.1 18c-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/palak-mathur-460a41284/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 2.5 6 2.5 2.5 0 0 1 4.98 3.5ZM3 8.98h4V21H3ZM9.5 8.98h3.8v1.64h.05a4.2 4.2 0 0 1 3.77-2.07c4 0 4.75 2.63 4.75 6.05V21h-4v-5.5c0-1.31 0-3-1.85-3s-2.13 1.44-2.13 2.91V21h-4Z"/></svg>
+      </a>
+      <a href="https://leetcode.com/u/palak28mathur/" target="_blank" rel="noopener" aria-label="LeetCode" title="LeetCode">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5 7.9 10a3 3 0 0 0 0 4.2l3.9 3.9a3 3 0 0 0 4.2 0l1.7-1.7"/><path d="M10.3 12h9"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-photo">
+    <div class="photo-ring">
+      <div class="photo-inner"><img src="photo.jpg" alt="Palak Mathur"></div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#about" aria-label="Scroll to about">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  </a>
+</section>
+
+<section id="about" class="reveal">
+  <h2 class="section-title">/ about me</h2>
+  <div class="about-grid">
+    <div>
+      <p>
+        I am a Computer Science undergraduate at <strong>Jaypee Institute of Information
+        Technology</strong> (B.Tech, 2023&ndash;2027), with two production software engineering
+        internships behind me and a habit of owning features end-to-end.
+      </p>
+      <p>
+        Most of my work lives on the backend: designing PostgreSQL and MongoDB schemas,
+        writing REST APIs, and wiring them into React/Next.js frontends. I have built
+        NLP-powered semantic search for a government system serving thousands of employees,
+        and integrated medical devices and ECG signal processing into a production health
+        platform. Outside of work I train models — CLIP, XGBoost, attention-based LSTMs —
+        and ship them as apps people can actually click on.
+      </p>
+      <p>
+        I have solved <strong>500+ DSA problems</strong> on LeetCode (rating 1533) and was
+        selected for <strong>Amazon ML Summer School 2026</strong>.
+      </p>
+      <p>Here are a few technologies I have been working with recently:</p>
+      <ul class="tech-list">
+        <li>TypeScript</li>
+        <li>React.js / Next.js</li>
+        <li>Node.js / Express</li>
+        <li>PostgreSQL / Drizzle</li>
+        <li>Python</li>
+        <li>PyTorch</li>
+        <li>C++</li>
+        <li>MongoDB</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="profile-links">
+    <a href="https://github.com/Palak2811" target="_blank" rel="noopener">
+      <span class="pl-label">GitHub</span>
+      <span class="pl-value">Palak2811</span>
+    </a>
+    <a href="https://leetcode.com/u/palak28mathur/" target="_blank" rel="noopener">
+      <span class="pl-label">LeetCode</span>
+      <span class="pl-value">palak28mathur</span>
+    </a>
+    <a href="https://www.linkedin.com/in/palak-mathur-460a41284/" target="_blank" rel="noopener">
+      <span class="pl-label">LinkedIn</span>
+      <span class="pl-value">palak-mathur</span>
+    </a>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <h2 class="section-title">/ education</h2>
+  <div class="edu-list">
+    <div class="edu">
+      <div class="edu-main">
+        <h3>Jaypee Institute of Information Technology</h3>
+        <p>Bachelor of Technology in Computer Science &mdash; <strong>CGPA 7.7</strong></p>
+      </div>
+      <div class="edu-meta">
+        <span>Noida, U.P.</span>
+        <span>2023 &mdash; 2027</span>
+      </div>
+    </div>
+    <div class="edu">
+      <div class="edu-main">
+        <h3>Basava International School</h3>
+        <p>Senior Secondary, PCM &mdash; <strong>94%</strong></p>
+      </div>
+      <div class="edu-meta">
+        <span>New Delhi</span>
+        <span>2016 &mdash; 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <h2 class="section-title">/ experience</h2>
+  <div class="exp">
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-panel="p1">Vyom Health</button>
+      <button class="tab" role="tab" data-panel="p2">NIC</button>
+      <button class="tab" role="tab" data-panel="p3">GDG</button>
+    </div>
+    <div class="panels">
+      <div class="panel active" id="p1">
+        <h3>Software Developer Intern <span>@ Vyom Health</span></h3>
+        <p class="date">FEB 2026 — PRESENT · REMOTE · HEALTHCARE TECH STARTUP</p>
+        <ul>
+          <li>Built full-stack patient-data features end-to-end in a TypeScript monorepo (Next.js + Hono), designing PostgreSQL schemas with Drizzle ORM and REST APIs wired to the frontend — cutting manual data-handling time by 40%.</li>
+          <li>Integrated medical devices (AliveCor ECG, spirometry, body-composition) and implemented ECG signal processing, enabling automated report generation for 100+ users in production.</li>
+          <li>Diagnosed and fixed 100+ full-stack bugs across frontend, API, and database layers; owned features through the full SDLC — schema migrations, code reviews, and deployment.</li>
+        </ul>
+      </div>
+      <div class="panel" id="p2">
+        <h3>Software Developer Intern <span>@ National Informatics Centre</span></h3>
+        <p class="date">JUN 2025 — JUL 2025 · MINISTRY OF INFORMATION &amp; BROADCASTING</p>
+        <ul>
+          <li>Independently built and launched 10+ features — including NLP-powered semantic search, employment portal modules, and database utilities — reducing manual search time by 60% for a system serving thousands of government employees.</li>
+          <li>Optimised 10+ RESTful APIs and rewrote SQL/MongoDB queries, cutting average data retrieval latency by 35% and improving backend throughput across 5+ production modules.</li>
+          <li>Architected database schemas from scratch and resolved bugs throughout the full SDLC; built an NLP-powered semantic search feature end-to-end, integrating ML inference with REST APIs in production.</li>
+        </ul>
+        <p class="cert-link">
+          <a href="https://drive.google.com/file/d/1uIncEK9d86f2WwOhvtpj6i_gRWV7__jY/view" target="_blank" rel="noopener">View certificate ↗</a>
+        </p>
+      </div>
+      <div class="panel" id="p3">
+        <h3>Core Team Member <span>@ Google Developer Groups</span></h3>
+        <p class="date">AUG 2024 — AUG 2025 · JIIT, NOIDA</p>
+        <ul>
+          <li>Coordinated logistics and outreach for hackathons and tech events with 100+ participants.</li>
+          <li>Managed event planning, speaker coordination, and smooth execution of tech community activities.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2 class="section-title">/ projects</h2>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-head">
+        <span class="icon">◈</span>
+        <span class="card-links">
+          <a href="https://github.com/Palak2811/device_defect_and_pricing_diagnosis" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://palakmathur-device-price-detector.hf.space/" target="_blank" rel="noopener">Demo ↗</a>
+        </span>
+      </div>
+      <h3>AI Device Defect Diagnosis &amp; Resale Price Estimation</h3>
+      <p>
+        A modular 5-stage pipeline pairing a fine-tuned CLIP vision encoder with BART text
+        fusion for automated defect detection, condition grading (A&ndash;F) and resale pricing
+        over a 15-class defect knowledge base. Fine-tuning lifted detection accuracy from
+        14.7% zero-shot to 68.9%; an XGBoost regressor on 2,000 records hit R² = 0.87.
+        Deployed as a stateless multi-user Streamlit app on Hugging Face Spaces with PDF/JSON
+        report export and CLIP-based input validation.
+      </p>
+      <div class="tags"><span>Python</span><span>CLIP</span><span>BART</span><span>XGBoost</span><span>Streamlit</span><span>Hugging Face</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="icon">✦</span>
+        <span class="card-links">
+          <a href="https://github.com/Palak2811/image_captioning" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://image--captioning.streamlit.app/" target="_blank" rel="noopener">Demo ↗</a>
+        </span>
+      </div>
+      <h3>Attention-based Image Captioning System</h3>
+      <p>
+        End-to-end captioning pipeline built on a pretrained ResNet-50 CNN encoder and a
+        custom attention-based LSTM decoder, reaching BLEU-4 = 0.24 on the Flickr8k
+        benchmark. Benchmarked greedy decoding against beam search (k=3) and shipped an
+        interactive Streamlit app on a clean OOP-modular codebase.
+      </p>
+      <div class="tags"><span>Python</span><span>PyTorch</span><span>CNN</span><span>LSTM</span><span>Attention</span><span>Streamlit</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="icon">▤</span>
+        <span class="card-links">
+          <a href="https://github.com/Palak2811/library" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://library-jade-seven.vercel.app/" target="_blank" rel="noopener">Demo ↗</a>
+        </span>
+      </div>
+      <h3>Library — Book Discovery &amp; Review App</h3>
+      <p>
+        Full-stack app that searches 70,000+ free public-domain books in real time through
+        the Gutendex (Project Gutenberg) REST API, rendering a responsive card grid with
+        covers, authors and read links. Backed by a Node.js/Express review API
+        (GET/POST /reviews) with request validation and JSON persistence, and a React + Vite
+        frontend with debounced search and per-book reviews. Deployed with the frontend on
+        Vercel and the backend on Render.
+      </p>
+      <div class="tags"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>REST API</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="icon">⌸</span>
+        <span class="card-links">
+          <a href="https://github.com/Palak2811/networksecurity" target="_blank" rel="noopener">GitHub</a>
+        </span>
+      </div>
+      <h3>Phishing Detection using Machine Learning</h3>
+      <p>
+        End-to-end ML pipeline for phishing detection built with FastAPI and MongoDB,
+        serving a real-time prediction API through Uvicorn for live detection requests.
+        Structured as modular, reusable components for data ingestion, transformation and
+        model training.
+      </p>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>Uvicorn</span><span>scikit-learn</span><span>PyMongo</span><span>MongoDB</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="icon">⌘</span>
+        <span class="card-links">
+          <a href="https://github.com/Palak2811/next-word-predictor" target="_blank" rel="noopener">GitHub</a>
+        </span>
+      </div>
+      <h3>Next Word Predictor</h3>
+      <p>
+        An LSTM-based next-word prediction model with a full text preprocessing pipeline —
+        tokenization, cleaning and padding via NLTK — deployed on Streamlit for real-time
+        predictions.
+      </p>
+      <div class="tags"><span>Python</span><span>TensorFlow / Keras</span><span>NLTK</span><span>LSTM</span><span>Streamlit</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="icon">⌁</span>
+        <span class="card-links"><span class="muted">Hackathon winner</span></span>
+      </div>
+      <h3>MeetingPro</h3>
+      <p>
+        Built at Tech-A-Thon 4.0, hosted by GDG SRCASW — and took first place. A meeting
+        productivity tool created end-to-end under hackathon time pressure.
+      </p>
+      <div class="tags"><span>Hackathon</span><span>Full-stack</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="achievements" class="reveal">
+  <h2 class="section-title">/ achievements</h2>
+  <ul class="achievements">
+    <li><strong>Amazon ML Summer School 2026</strong> — selected participant.</li>
+    <li><strong>Winner, Tech-A-Thon 4.0</strong> hackathon hosted by GDG SRCASW, for building MeetingPro.</li>
+    <li><strong>500+ DSA problems solved</strong> on <a href="https://leetcode.com/u/palak28mathur/" target="_blank" rel="noopener">LeetCode</a> — contest rating 1533.</li>
+    <li><strong>Core team member, Google Developer Groups</strong> — ran hackathons and tech events for 100+ participants.</li>
+    <li><strong>Google Cloud Study Jams 2024</strong> — completed, building hands-on experience with cloud tools and technologies.</li>
+    <li><strong>2 production internships</strong> and 2 deployed production projects alongside my B.Tech.</li>
+  </ul>
+
+  <h3 class="sub-title">Certifications &amp; coursework</h3>
+  <ul class="achievements">
+    <li>Complete Data Science, Machine Learning, Deep Learning &amp; NLP Bootcamp — <em>Udemy</em></li>
+    <li>Mastering Data Structures &amp; Algorithms using C and C++ — <em>Udemy</em></li>
+    <li>Introduction to Front-End Development — <em>Coursera</em></li>
+    <li>Software Developer Internship certificate — <em>National Informatics Centre</em>, <a href="https://drive.google.com/file/d/1uIncEK9d86f2WwOhvtpj6i_gRWV7__jY/view" target="_blank" rel="noopener">view ↗</a></li>
+  </ul>
+</section>
+
+<section id="contact" class="reveal">
+  <h2 class="section-title">/ what is next</h2>
+  <h2>Get in touch</h2>
+  <p>
+    I am currently open to software engineering internships and new grad opportunities,
+    and always up for interesting collaborations. My inbox is open — whether you have a
+    question or just want to say hi.
+  </p>
+  <div class="profile-links contact-links">
+    <a href="mailto:palakmathur2811@gmail.com">
+      <span class="pl-label">Email</span>
+      <span class="pl-value">palakmathur2811@gmail.com</span>
+    </a>
+    <a href="tel:+919999042381">
+      <span class="pl-label">Phone</span>
+      <span class="pl-value">+91 99990 42381</span>
+    </a>
+  </div>
+  <a class="btn" href="mailto:palakmathur2811@gmail.com">Say hello</a>
+</section>
+
+<footer>
+  <div>Built and designed by Palak Mathur. All rights reserved. ©</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
