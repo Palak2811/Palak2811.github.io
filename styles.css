@@ -10,6 +10,22 @@
   --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --nav-h:70px;
+  --nav-bg:rgba(11,26,43,.85);
+  --name-gradient:linear-gradient(100deg,var(--accent),#7dd3fc 60%,#a78bfa);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#fdf1ee;
+  --bg-alt:#fffaf6;
+  --navy-light:#e3cfc6;
+  --accent:#0b5f59;
+  --accent-dim:rgba(11,95,89,.1);
+  --text:#22304a;
+  --text-dim:#3b4963;
+  --heading:#16233b;
+  --nav-bg:rgba(255,246,242,.85);
+  --name-gradient:linear-gradient(100deg,#d94800,#c02d6b 60%,#6d3fc4);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
@@ -32,7 +48,7 @@ section{max-width:1000px;margin:0 auto;padding:100px 24px}
 nav{
   position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 24px;background:rgba(11,26,43,.85);backdrop-filter:blur(10px);
+  padding:0 24px;background:var(--nav-bg);backdrop-filter:blur(10px);
   transition:box-shadow .3s,transform .3s;
 }
 nav.scrolled{box-shadow:0 8px 24px -18px #000}
@@ -51,6 +67,83 @@ nav.scrolled{box-shadow:0 8px 24px -18px #000}
 .nav-links a:hover::after{width:100%}
 .nav-toggle{display:none;background:none;border:0;color:var(--accent);font-size:24px;cursor:pointer}
 
+.theme-toggle{
+  order:3;margin-left:22px;flex:none;padding:0;border:0;background:none;
+  border-radius:20px;line-height:0;cursor:pointer;view-transition-name:theme-toggle;
+  transition:scale .2s;
+}
+.theme-toggle canvas{display:block;width:88px;height:40px;image-rendering:pixelated}
+.theme-toggle:hover{scale:1.05}
+.theme-toggle:active{scale:.96}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* page sweep: night always lies left of the band, day right of it, dawn between */
+@property --sweep{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes sweep{from{--sweep:-60px}to{--sweep:calc(100vw + 130px)}}
+::view-transition{background:#f5861f}
+::view-transition-old(root),::view-transition-new(root){
+  mix-blend-mode:normal;animation:sweep .9s cubic-bezier(.65,0,.35,1) both;
+}
+.to-light::view-transition-old(root),.to-light::view-transition-new(root){animation-direction:reverse}
+.to-dark::view-transition-new(root),.to-light::view-transition-old(root){
+  mask:linear-gradient(#000 0 0) 0 0/max(0px,calc(var(--sweep) - 118px)) 100% no-repeat,
+    var(--edge-night) calc(var(--sweep) - 120px) 0/96px 32px repeat-y;
+}
+.to-dark::view-transition-old(root),.to-light::view-transition-new(root){
+  mask:linear-gradient(#000 0 0) calc(var(--sweep) + 54px) 0/200vw 100% no-repeat,
+    var(--edge-day) calc(var(--sweep) - 40px) 0/96px 32px repeat-y;
+}
+::view-transition-old(theme-toggle){display:none}
+::view-transition-new(theme-toggle){animation:none}
+.sweeping :is(.sky-night,.land,.stars,.cloud){transition:none}
+.nav-links{margin-left:auto}
+
+/* pixel meadow behind the page: night layers fade in over the day ones */
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.scene canvas{position:absolute;image-rendering:pixelated}
+.sky{position:absolute;inset:0}
+.sky-day{background:
+  radial-gradient(circle 46vmax at 59% 78%,rgba(255,200,130,.55),rgba(255,196,120,0)),
+  linear-gradient(#fdeeee,#ffe6d8 50%,#ffd3b5 82%)}
+.sky-night{background:
+  radial-gradient(circle 24vmax at 90% 20%,rgba(125,211,252,.1),transparent),
+  linear-gradient(#0b1a2b,#0e2238 50%,#17355a 84%)}
+.sky-night{transition:opacity 1.2s ease}
+.land{transition:opacity 1.2s ease,translate .8s ease}
+.land{left:0;bottom:0}
+.stars{left:0;top:0;opacity:.8;transition:opacity 1.2s}
+#starsA{animation:twinkle 5s ease-in-out infinite}
+#starsB{animation:twinkle 5s ease-in-out -2.5s infinite}
+@keyframes twinkle{50%{opacity:.25}}
+#sun{left:59%;bottom:calc(var(--ground) - 45px);transform:translate(-50%,130%);transition:transform 1.4s ease-in-out,translate .8s ease}
+.scene.low :is(.land,#sun){translate:0 calc(var(--ground)*.7)}
+#moon{right:7%;top:14%;transition:transform 1.4s ease-in-out,opacity 1s}
+.cloud{opacity:.1;transition:opacity 1.2s;animation:drift 80s ease-in-out infinite alternate}
+#cloudA{left:52%;top:13%}
+#cloudB{left:80%;top:44%;animation-duration:110s}
+#cloudC{left:16%;top:10%;animation-duration:95s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-9vw)}to{transform:translateX(9vw)}}
+.firefly{
+  position:absolute;width:4px;height:4px;background:#f6f3a1;box-shadow:0 0 10px 3px rgba(246,243,161,.45);
+  animation:firefly 7s ease-in-out infinite;
+}
+@keyframes firefly{
+  0%,100%{opacity:0;transform:none}
+  30%{opacity:.9}
+  50%{opacity:.2;transform:translate(22px,-26px)}
+  70%{opacity:.9}
+}
+[data-theme="light"] :is(.sky-night,#landNight,#moon){opacity:0}
+[data-theme="light"] :is(.stars,.firefly){display:none}
+[data-theme="light"] #sun{transform:translate(-50%,0)}
+[data-theme="light"] #moon{transform:translateY(80vh)}
+[data-theme="light"] .cloud{opacity:.8}
+
+/* light-theme touch-ups */
+[data-theme="light"] .btn-solid{background:var(--accent);color:#fff}
+[data-theme="light"] .btn-solid:hover{background:#0d736b}
+[data-theme="light"] .hand-edge{stroke:#8da5bd;stroke-width:1.6}
+
 /* hero */
 #hero{
   position:relative;min-height:100vh;display:grid;
@@ -64,7 +157,7 @@ nav.scrolled{box-shadow:0 8px 24px -18px #000}
   margin-bottom:14px;
 }
 .hero-copy h1 .name{
-  background:linear-gradient(100deg,var(--accent),#7dd3fc 60%,#a78bfa);
+  background:var(--name-gradient);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .cursor{color:var(--accent);animation:blink 1s steps(1) infinite}
@@ -319,6 +412,7 @@ footer{
   .edu{flex-direction:column;gap:10px}
   .edu-meta{flex-direction:row;align-items:flex-start;gap:14px}
   .nav-toggle{display:block}
+  .theme-toggle{order:0;margin-left:auto;margin-right:14px}
   .nav-links{
     position:fixed;inset:var(--nav-h) 0 auto 0;flex-direction:column;gap:18px;
     background:var(--bg-alt);padding:28px;display:none;border-bottom:1px solid var(--navy-light);

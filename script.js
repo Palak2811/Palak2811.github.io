@@ -139,6 +139,9 @@ document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
   function frame() {
     ctx.clearRect(0, 0, w, h);
+    var light = document.documentElement.dataset.theme === 'light';
+    var accent = light ? 'rgba(11,95,89,' : 'rgba(94,234,212,';
+    var idle = light ? 'rgba(120,96,110,.4)' : 'rgba(147,167,189,.45)';
     for (var i = 0; i < dots.length; i++) {
       var d = dots[i];
       d.x += d.vx; d.y += d.vy;
@@ -151,7 +154,7 @@ document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
       ctx.beginPath();
       ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = near ? 'rgba(94,234,212,.9)' : 'rgba(147,167,189,.45)';
+      ctx.fillStyle = near ? accent + '.9)' : idle;
       ctx.fill();
 
       for (var j = i + 1; j < dots.length; j++) {
@@ -162,7 +165,7 @@ document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
           ctx.beginPath();
           ctx.moveTo(d.x, d.y);
           ctx.lineTo(o.x, o.y);
-          ctx.strokeStyle = 'rgba(94,234,212,' + (0.16 * (1 - dist / 90)) + ')';
+          ctx.strokeStyle = accent + (0.16 * (1 - dist / 90)) + ')';
           ctx.stroke();
         }
       }

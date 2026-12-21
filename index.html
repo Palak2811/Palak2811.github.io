@@ -8,12 +8,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+  // set the theme before first paint so the page never flashes the wrong one
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<div class="scene" id="scene" aria-hidden="true">
+  <div class="sky sky-day"></div>
+  <div class="sky sky-night"></div>
+  <canvas class="stars" id="starsA"></canvas>
+  <canvas class="stars" id="starsB"></canvas>
+  <canvas id="sun"></canvas>
+  <canvas id="moon"></canvas>
+  <canvas class="cloud" id="cloudA"></canvas>
+  <canvas class="cloud" id="cloudB"></canvas>
+  <canvas class="cloud" id="cloudC"></canvas>
+  <canvas class="land" id="landDay"></canvas>
+  <canvas class="land" id="landNight"></canvas>
+</div>
+
 <nav id="nav">
   <a class="logo" href="#hero">Palak<span>Mathur</span></a>
+  <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-label="Dark mode">
+    <canvas width="88" height="40" aria-hidden="true"></canvas>
+  </button>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">≡</button>
   <div class="nav-links" id="navLinks">
     <a href="#about">About</a>
@@ -353,7 +379,7 @@
         </g>
         <path d="M186 200 C200 172 262 160 330 159 C390 159 445 168 466 188" fill="none" stroke="#7dd3fc" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
         <path fill="url(#phSleeve)" d="M-1400 40 L118 84 Q126 116 116 160 L-1400 210Z"/>
-        <path fill="url(#phSkin)" d="M128 96 C175 94 205 88 240 84 C285 78 335 92 372 122 Q384 134 374 144 L282 156 C240 160 215 146 190 146 L128 150Z"/>
+        <path class="hand-edge" fill="url(#phSkin)" d="M128 96 C175 94 205 88 240 84 C285 78 335 92 372 122 Q384 134 374 144 L282 156 C240 160 215 146 190 146 L128 150Z"/>
         <g fill="#e3edf7" stroke="#8da5bd" stroke-width="1.6">
           <rect x="277" y="122" width="25" height="72" rx="12.5" transform="rotate(7 289 130)"/>
           <rect x="302" y="121" width="25" height="77" rx="12.5" transform="rotate(3 314 130)"/>
@@ -400,6 +426,8 @@
   <div>Built and designed by Palak Mathur. All rights reserved. ©</div>
 </footer>
 
+<script src="scene.js"></script>
+<script src="toggle.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
