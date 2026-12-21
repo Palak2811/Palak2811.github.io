@@ -326,6 +326,47 @@
 </section>
 
 <section id="contact" class="reveal">
+  <div class="contact-phone" id="contactPhone" role="img" aria-label="A hand lifting the receiver of a rotary telephone">
+    <svg viewBox="20 -10 500 460" aria-hidden="true">
+      <defs>
+        <linearGradient id="phBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4c70"/><stop offset="1" stop-color="#142c47"/></linearGradient>
+        <linearGradient id="phSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9fe"/><stop offset="1" stop-color="#b9cbdd"/></linearGradient>
+        <linearGradient id="phSleeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#2a9d93"/></linearGradient>
+      </defs>
+      <path id="phoneCord" fill="none" stroke="#7f9bb8" stroke-width="2.6" stroke-linejoin="round"/>
+      <g stroke="#456a92" stroke-width="2" stroke-linejoin="round">
+        <rect x="228" y="404" width="40" height="14" rx="5" fill="#0e2035"/><rect x="392" y="404" width="40" height="14" rx="5" fill="#0e2035"/>
+        <path fill="url(#phBody)" d="M252 238 L250 200 Q250 194 256 194 H264 Q270 194 270 200 L272 218 H388 L390 200 Q390 194 396 194 H404 Q410 194 410 200 L408 238Z"/>
+        <path fill="url(#phBody)" d="M256 232 H404 Q418 232 422 246 L450 362 H210 L238 246 Q242 232 256 232Z"/>
+        <rect x="204" y="358" width="252" height="50" rx="12" fill="url(#phBody)"/>
+      </g>
+      <path d="M220 368 H440" stroke="#7dd3fc" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="330" cy="318" r="58" fill="#0e2035" stroke="#456a92" stroke-width="2"/>
+      <circle cx="330" cy="318" r="51" fill="#dbe6f2"/>
+      <g fill="#0b1a2b"><circle cx="340.1" cy="355.7" r="7.5"/><circle cx="319.9" cy="355.7" r="7.5"/><circle cx="302.4" cy="345.6" r="7.5"/><circle cx="292.3" cy="328.1" r="7.5"/><circle cx="292.3" cy="307.9" r="7.5"/><circle cx="302.4" cy="290.4" r="7.5"/><circle cx="319.9" cy="280.3" r="7.5"/><circle cx="340.1" cy="280.3" r="7.5"/><circle cx="357.6" cy="290.4" r="7.5"/><circle cx="367.7" cy="307.9" r="7.5"/></g>
+      <circle cx="330" cy="318" r="23" fill="#f4f9fe" stroke="#93a7bd" stroke-width="1.5"/>
+      <circle cx="330" cy="318" r="7" fill="#5eead4"/>
+      <g id="phoneLift">
+        <g stroke="#456a92" stroke-width="2" stroke-linejoin="round" fill="url(#phBody)">
+          <path d="M172 204 C188 160 260 150 330 150 C400 150 472 160 488 204 L498 238 Q500 246 492 249 Q460 262 428 249 Q420 246 421 238 L423 214 C418 190 380 183 330 183 C280 183 242 190 237 214 L239 238 Q240 246 232 249 Q200 262 168 249 Q160 246 162 238Z"/>
+          <path d="M163 234 Q200 248 239 234 M421 234 Q460 248 497 234" fill="none"/>
+        </g>
+        <path d="M186 200 C200 172 262 160 330 159 C390 159 445 168 466 188" fill="none" stroke="#7dd3fc" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+        <path fill="url(#phSleeve)" d="M-1400 40 L118 84 Q126 116 116 160 L-1400 210Z"/>
+        <path fill="url(#phSkin)" d="M128 96 C175 94 205 88 240 84 C285 78 335 92 372 122 Q384 134 374 144 L282 156 C240 160 215 146 190 146 L128 150Z"/>
+        <g fill="#e3edf7" stroke="#8da5bd" stroke-width="1.6">
+          <rect x="277" y="122" width="25" height="72" rx="12.5" transform="rotate(7 289 130)"/>
+          <rect x="302" y="121" width="25" height="77" rx="12.5" transform="rotate(3 314 130)"/>
+          <rect x="327" y="121" width="24" height="74" rx="12" transform="rotate(-2 339 130)"/>
+          <rect x="351" y="122" width="22" height="64" rx="11" transform="rotate(-7 362 130)"/>
+        </g>
+        <path fill="#f0f6fc" d="M240 86 C290 80 338 94 371 122 Q380 132 371 138 Q330 128 276 142 Q246 140 240 86Z"/>
+        <rect x="108" y="78" width="28" height="90" rx="9" fill="#2a9d93"/>
+        <path d="M117 88V158M126 88V158" stroke="#5eead4" stroke-opacity=".5" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+  <div class="contact-copy">
   <h2 class="section-title">/ what is next</h2>
   <h2>Get in touch</h2>
   <p>
@@ -333,17 +374,26 @@
     and always up for interesting collaborations. My inbox is open — whether you have a
     question or just want to say hi.
   </p>
-  <div class="profile-links contact-links">
-    <a href="mailto:palakmathur2811@gmail.com">
-      <span class="pl-label">Email</span>
-      <span class="pl-value">palakmathur2811@gmail.com</span>
+  <div class="contact-tickets">
+    <a class="ticket" href="mailto:palakmathur2811@gmail.com" aria-label="Email palakmathur2811@gmail.com">
+      <span class="ticket-stub" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 7.8 5.4a2 2 0 0 0 2.4 0L21 7"/></svg></span>
+      <svg class="ticket-neck" viewBox="0 0 10 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C1 5 3 8 5 8S9 5 10 0V50C9 45 7 42 5 42S1 45 0 50Z"/></svg>
+      <span class="ticket-panel" aria-hidden="true">
+        <span class="ticket-window"><span>palakmathur2811@gmail.com</span><span>palakmathur2811@gmail.com</span></span>
+        <svg class="ticket-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </span>
     </a>
-    <a href="tel:+919999042381">
-      <span class="pl-label">Phone</span>
-      <span class="pl-value">+91 99990 42381</span>
+    <a class="ticket" href="tel:+919999042381" aria-label="Call +91 99990 42381">
+      <span class="ticket-stub" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+      <svg class="ticket-neck" viewBox="0 0 10 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C1 5 3 8 5 8S9 5 10 0V50C9 45 7 42 5 42S1 45 0 50Z"/></svg>
+      <span class="ticket-panel" aria-hidden="true">
+        <span class="ticket-window"><span>+91 99990 42381</span><span>+91 99990 42381</span></span>
+        <svg class="ticket-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </span>
     </a>
   </div>
   <a class="btn" href="mailto:palakmathur2811@gmail.com">Say hello</a>
+  </div>
 </section>
 
 <footer>

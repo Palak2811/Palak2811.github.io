@@ -50,6 +50,58 @@ var io = new IntersectionObserver(function (entries) {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
+// ---- contact phone: receiver lifts when scrolled into view ----
+(function () {
+  var phone = document.getElementById('contactPhone');
+  if (!phone) return;
+  var hand = document.getElementById('phoneLift');
+  var cord = document.getElementById('phoneCord');
+  var LOOPS = 30, STEPS = LOOPS * 12, RADIUS = 6;
+
+  // lift: 0 = receiver on the hook, 1 = fully raised
+  function draw(lift) {
+    var deg = -9 * lift, rise = -88 * lift, a = deg * Math.PI / 180;
+    hand.setAttribute('transform', 'translate(0 ' + rise + ') rotate(' + deg + ' 330 200)');
+
+    // cord runs from the base to the receiver's left cup, wherever that is now
+    var ox = 190 - 330, oy = 252 - 200;
+    var x3 = 330 + ox * Math.cos(a) - oy * Math.sin(a);
+    var y3 = 200 + ox * Math.sin(a) + oy * Math.cos(a) + rise;
+    var p = [[206, 386], [70, 470 - 20 * lift], [105, 330 - 60 * lift], [x3, y3]];
+    var d = '';
+    for (var i = 0; i <= STEPS; i++) {
+      var t = i / STEPS, u = 1 - t, pos = [0, 0], tan = [0, 0];
+      for (var k = 0; k < 2; k++) {
+        pos[k] = u*u*u*p[0][k] + 3*u*u*t*p[1][k] + 3*u*t*t*p[2][k] + t*t*t*p[3][k];
+        tan[k] = u*u*(p[1][k]-p[0][k]) + 2*u*t*(p[2][k]-p[1][k]) + t*t*(p[3][k]-p[2][k]);
+      }
+      var len = Math.hypot(tan[0], tan[1]) || 1, tx = tan[0] / len, ty = tan[1] / len;
+      var r = RADIUS * Math.min(1, t * 12, u * 12), th = t * LOOPS * Math.PI * 2;
+      var along = r * Math.cos(th), across = r * Math.sin(th);
+      d += (i ? 'L' : 'M') + (pos[0] + tx * along - ty * across).toFixed(1) + ' ' +
+        (pos[1] + ty * along + tx * across).toFixed(1);
+    }
+    cord.setAttribute('d', d);
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(1); return; }
+  draw(0);
+
+  new IntersectionObserver(function (entries, obs) {
+    if (!entries.some(function (en) { return en.isIntersecting; })) return;
+    obs.disconnect();
+    var start;
+    requestAnimationFrame(function step(now) {
+      if (start === undefined) start = now;
+      var t = Math.max(0, (now - start) / 1000 - 0.5); // brief pause on the hook
+      // damped spring: rises, overshoots slightly, settles
+      var done = t > 2.4;
+      draw(done ? 1 : 1 - Math.exp(-3.4 * t) * (Math.cos(4 * t) + 0.85 * Math.sin(4 * t)));
+      if (!done) requestAnimationFrame(step);
+    });
+  }, { threshold: 0.5 }).observe(phone);
+})();
+
 // ---- particle field ----
 (function () {
   var canvas = document.getElementById('particles');

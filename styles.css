@@ -218,12 +218,81 @@ nav.scrolled{box-shadow:0 8px 24px -18px #000}
 .achievements li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
 
 /* contact */
-#contact{text-align:center;max-width:640px}
+#contact{
+  text-align:center;max-width:1180px;
+  display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:60px;
+}
+.contact-copy{min-width:0}
+.contact-phone svg{display:block;width:100%;overflow:visible}
 #contact .section-title{justify-content:center}
 #contact .section-title::after{display:none}
 #contact h2{font-size:clamp(30px,5vw,46px);margin-bottom:18px}
-#contact p{color:var(--text-dim);margin-bottom:34px}
-#contact .contact-links{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:0 0 34px;text-align:left}
+#contact p{color:var(--text-dim);max-width:592px;margin:0 auto 34px}
+
+@media (min-width:901px){
+  #contact{text-align:left}
+  #contact .section-title,#contact .contact-tickets{justify-content:flex-start}
+  #contact p{margin-left:0}
+}
+@media (max-width:900px){
+  #contact{grid-template-columns:1fr;gap:36px}
+  .contact-phone{width:min(400px,100%);margin:0 auto}
+}
+
+/* contact tickets: icon stub + label panel joined by a neck that stretches on hover */
+.contact-tickets{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 28px;margin:0 0 38px}
+.ticket{
+  --open:0;--h:54px;--gap:8px;--pull:6px;--pad:30px;
+  --stretch:.58s cubic-bezier(.22,.88,.28,1.25);
+  position:relative;display:inline-flex;align-items:center;gap:var(--gap);
+  height:var(--h);color:var(--bg);font-size:16px;font-weight:600;letter-spacing:-.2px;
+  border-radius:12px;transition:scale .24s;
+}
+.ticket svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.ticket-stub,.ticket-panel{
+  position:relative;height:100%;display:flex;align-items:center;justify-content:center;
+  background:var(--heading);border-radius:12px;transition:transform var(--stretch);
+}
+.ticket-stub{
+  width:var(--h);transform-origin:right center;
+  transform:translateX(calc(var(--pull) * -1 * var(--open))) rotate(calc(-6deg * var(--open)));
+}
+.ticket-stub svg{
+  width:56%;stroke-width:1.85;
+  transform:rotate(calc(8deg * var(--open)));transition:transform var(--stretch);
+}
+.ticket .ticket-neck{
+  position:absolute;left:calc(var(--h) - 1px);top:25%;
+  width:calc(var(--gap) + 2px);height:50%;fill:var(--heading);stroke:none;
+  transform:scale(calc(1 + 1.4 * var(--open)),calc(1 - .2 * var(--open)));
+  transition:transform var(--stretch);
+}
+.ticket-panel{padding:0 var(--pad);transform:translateX(calc(var(--pull) * var(--open)))}
+.ticket-window{
+  height:1.5em;line-height:1.5;overflow:hidden;white-space:nowrap;
+  transform:translateX(calc(var(--pad) * -.35 * var(--open)));transition:transform .43s cubic-bezier(.22,.83,.25,1.12);
+}
+.ticket-window span{
+  display:block;transform:translateY(calc(-100% * var(--open)));
+  transition:transform .42s cubic-bezier(.2,.73,.22,1);
+}
+.ticket-arrow{
+  position:absolute;right:calc(var(--pad) * .4);width:17px;stroke-width:2.4;opacity:var(--open);
+  transform:translate(calc(-35% * (1 - var(--open))),calc(35% * (1 - var(--open))));
+  transition:transform .43s cubic-bezier(.22,.83,.25,1.12),opacity .2s;
+}
+.ticket:focus-visible{outline:2px solid var(--accent);outline-offset:12px}
+@media (prefers-reduced-motion:no-preference){
+  .ticket:focus-visible,.ticket:active{--open:1}
+  .ticket:active{scale:.96}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .ticket:hover{--open:1}
+}
+@media (max-width:400px){
+  .ticket{--h:46px;--gap:6px;--pull:4px;--pad:18px;font-size:13px}
+  .ticket-arrow{width:12px}
+}
 
 footer{
   text-align:center;padding:30px 24px;font-family:var(--mono);
