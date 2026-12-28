@@ -183,11 +183,13 @@ document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 (function () {
   var HOST = 'palak2811.github.io';
   var KEY = 'visitorNumber';
+  var SHOW = false; // still counting; set to true to reveal the line in the footer
   var line = document.getElementById('visitor');
   // local previews must not add to the real count
   if (!line || location.hostname !== HOST) return;
 
   function show(n) {
+    if (!SHOW) return;
     document.getElementById('visitorNum').textContent = n.toLocaleString('en');
     line.hidden = false;
   }
