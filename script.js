@@ -177,3 +177,37 @@ document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   resize();
   frame();
 })();
+
+// ---- visitor number ----
+// The all-time count lives on Abacus. Each browser is counted once and keeps its number.
+(function () {
+  var HOST = 'palak2811.github.io';
+  var KEY = 'visitorNumber';
+  var line = document.getElementById('visitor');
+  // local previews must not add to the real count
+  if (!line || location.hostname !== HOST) return;
+
+  function show(n) {
+    document.getElementById('visitorNum').textContent = n.toLocaleString('en');
+    line.hidden = false;
+  }
+
+  try {
+    var saved = Number(localStorage.getItem(KEY));
+    if (saved > 0) { show(saved); return; }
+  } catch (e) {
+    return; // storage blocked: we'd recount this visitor on every load
+  }
+
+  fetch('https://abacus.jasoncameron.dev/hit/' + HOST + '/visitors')
+    .then(function (res) {
+      if (!res.ok) throw new Error('visitor count: HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (!(data.value > 0)) return;
+      show(data.value);
+      localStorage.setItem(KEY, data.value);
+    })
+    .catch(function () {}); // the line just stays hidden
+})();
